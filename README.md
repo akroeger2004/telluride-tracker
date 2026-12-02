@@ -40,6 +40,10 @@ SNOTEL stations tracked: Alta Lakes, Red Mountain Pass, Idarado, Mineral Creek, 
 Molas Lake, El Diente Peak, Spud Mountain and Cascade #2. No API key is used, so there are no
 secrets in the repository.
 
+The trail map page also uses a fixed map of the ski area (run and lift shapes from OpenStreetMap,
+GeoJSON, `assets/telluride-ski-map.geojson`). It is downloaded once with `tools/fetch_osm_map.py`,
+not by the daily pipeline, and it is not part of the history.
+
 Item keys (`item_id`) are built from the source's own names, so the same item lines up every day:
 `mountain:telluride`, `lift:<slug of the lift name>`, `terrain:<slug>`, `trail:<slug of the trail name>`,
 `station:<SNOTEL station number>` and `forecast:mountain-village`. A trail listed under two lifts is one item.
@@ -151,7 +155,7 @@ that appeared), `gone_today` (items that went) and `sources`, a list with one en
 
 ## The site
 
-All three pages load `data/history.csv` and `data/status.json` in the browser and do the calculations
+All four pages load `data/history.csv` and `data/status.json` in the browser and do the calculations
 there.
 
 - **Today** (`index.html`): time of the last run, status of every source, the counts from the status
@@ -165,6 +169,18 @@ there.
   and trails open; the day with the most moves; how far apart the stations are; each station's change
   since the first run; days each lift has been open), plus an explorer with a chart of every
   numeric value and a control that picks which items are shown.
+
+- **Trail map** (`map.html`, a fourth page): Telluride's real runs and lifts on a topographic map,
+  colored with the latest rows of `data/history.csv`. The run and lift shapes come from
+  OpenStreetMap (saved once in `assets/telluride-ski-map.geojson` by `tools/fetch_osm_map.py`), the
+  base map is OpenTopoMap, and the map is drawn with the Leaflet library. Each snow-report run is
+  matched to the mapped run with the same name ("See Forever - Upper" to "See Forever", "Boomerang -
+  Lower" to "Lower Boomerang"); runs the map does not have stay in the "runs by lift" list. Runs are
+  colored by difficulty, solid when open and dashed when closed; lifts are red, green when open.
+  Clicking a run, lift or hike-to peak shows its status, difficulty, lift, how many tracked days it
+  was open or groomed, and a day-by-day strip of its status. It has a search box, difficulty and
+  open/groomed filters, run names when zoomed in, and links like `map.html#item=trail:see-forever-upper`.
+  Map data © OpenStreetMap contributors (ODbL); map style © OpenTopoMap (CC-BY-SA).
 
 The site has a web app manifest and a service worker, so it installs from the browser as an app. Online,
 the pages load the data files from the network; offline, the site still opens and shows the last
@@ -199,15 +215,19 @@ data it loaded.
 | `index.html` | Today page |
 | `browse.html` | Browse page |
 | `trends.html` | Trends page |
+| `map.html` | Trail map page |
 | `assets/calc.js` | The calculations: the history parser, the move rule and the Trends numbers (pure functions, also run under Node by the tests) |
-| `assets/common.js` | Shared navigation bar, data loading and helpers |
+| `assets/common.js` | Shared navigation bar, footer, icons, trail difficulty symbols, data loading and helpers |
+| `assets/map.js` | The trail map: matches snow-report runs and lifts to the mapped ones, draws them on the topographic map, and handles clicks, filters and search |
+| `assets/telluride-ski-map.geojson` | Telluride's runs, lifts and peaks from OpenStreetMap (© OpenStreetMap contributors, ODbL), used by the trail map |
 | `assets/charts.js` | The chart components (lines, columns, bars) |
-| `assets/style.css` | Shared fonts and colors |
+| `assets/style.css` | Shared fonts and colors for every page (the alpine look, the trail map styles) |
 | `assets/today.js`, `assets/browse.js`, `assets/trends.js` | The page scripts |
 | `sw.js` | Service worker: network first, last copy when offline |
 | `manifest.webmanifest` | Web app manifest |
 | `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-maskable-512.png` | App icons |
 | `tools/make_icons.py` | Draws the app icons |
+| `tools/fetch_osm_map.py` | Downloads the runs, lifts and peaks for the trail map from OpenStreetMap (run once, not part of the daily pipeline) |
 | `pyproject.toml` | Project metadata and pytest settings |
 | `.gitignore`, `.gitattributes` | Ignore rules and line-ending rules (raw `.gz` files are binary) |
 | `README.md` | This file |

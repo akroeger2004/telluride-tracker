@@ -58,6 +58,7 @@ App.boot('browse', function (root, data) {
 
   function cell(r, c) {
     if (c === 'item') return el('td', { class: 'name', text: r.item });
+    if (c === 'level' && r.level) return el('td', null, App.levelTag(r.level));
     if (c === 'status') return el('td', null, r.status ? el('span', { class: 'pill ' + (r.status === 'open' || r.status === 'hike' ? 'open' : r.status === 'hold' ? 'hold' : 'closed'), text: r.status }) : '');
     if (Calc.NUMERIC.includes(c)) return el('td', { class: 'num', text: r[c] === null ? '' : App.fmtNum(r[c]) });
     return el('td', { text: (r[c] || '').replace('_', ' ') });
