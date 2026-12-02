@@ -71,11 +71,16 @@ def test_second_run_on_the_same_day_replaces_the_files_and_counts_the_day_once(t
     assert sum(1 for r in rows if r["is_open"] == "1") == 2 and len(rows) == 17  # one row per lift, replaced values
 
 
-def test_a_failed_second_run_keeps_the_days_earlier_file(tmp_path, responses):
+def test_a_source_that_fails_on_the_second_run_has_no_file_that_day(tmp_path, responses):
+    # the day's raw files are the latest run's: the earlier file is removed, so the status,
+    # the raw files and the history all say the same thing about that source
     run(tmp_path, responses, "2026-11-13", hour=8)
     status = run(tmp_path, responses, "2026-11-13", hour=20, failing={"telluride"})
-    assert "telluride" in list_raw(tmp_path / "raw")["2026-11-13"]
+    assert sorted(list_raw(tmp_path / "raw")["2026-11-13"]) == ["nws", "snotel"]
     assert next(s for s in status["sources"] if s["name"] == "telluride")["ok"] is False
+    rows = read_history(tmp_path / "history.csv")
+    assert rows and not any(r["source"] == "telluride" for r in rows)
+    assert status["days_with_success"] == 1 and status["items"] == 10
 
 
 def test_the_next_day_reports_what_moved(tmp_path, responses):

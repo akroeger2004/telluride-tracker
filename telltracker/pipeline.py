@@ -1,8 +1,9 @@
 """The daily run:  python -m telltracker.pipeline [--issue]
 
 1. call every source and save what it returns, compressed and in the format it came in, to
-   data/raw/<date>/<source>.<format>.gz (a source that fails writes no file; its failure is
-   recorded in the status file and the run carries on)
+   data/raw/<date>/<source>.<format>.gz (a source that fails writes no file, and on a second
+   run the same day its earlier file for that day is removed; its failure is recorded in the
+   status file and the run carries on)
 2. build data/history.csv from the raw files
 3. write data/status.json
 4. with --issue, open today's GitHub Issue and close the previous one
@@ -17,7 +18,7 @@ from pathlib import Path
 
 from .history import build_history, write_history
 from .issue import publish_issue, render_issue
-from .rawio import write_raw
+from .rawio import remove_raw, write_raw
 from .sources import SOURCES
 from .status import make_status, write_status
 
@@ -44,6 +45,8 @@ def run(sources=None, fetcher=default_fetcher, data_dir=DATA, now=None, issue=Fa
             print(f"FAILED {src['name']}: {exc!r}", file=sys.stderr)
             if not isinstance(exc, OSError):
                 traceback.print_exc()
+            # a same-day re-run replaces the day's files: a source that fails now has none
+            remove_raw(raw_dir, day, src["name"])
             return {"name": src["name"], "ok": False, "count": 0}
         write_raw(raw_dir, day, src["name"], src["format"], content)
         print(f"ok {src['name']}: {len(items)} items")

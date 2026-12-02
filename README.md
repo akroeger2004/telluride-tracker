@@ -60,7 +60,9 @@ Item keys (`item_id`) are built from the source's own names, so the same item li
 
 A successful run is one that finishes and commits, even when some sources failed. A second run on the
 same day replaces that day's raw files, builds the history again and updates that day's issue, so
-each day counts once. If a source fails on the second run, its file from the first run is kept.
+each day counts once. If a source fails on the second run, its file from the first run is removed,
+so the day's raw files always match the latest run's status (a source that fails has no raw file
+that day).
 
 ## Build the history from the raw files
 
@@ -174,7 +176,7 @@ data it loaded.
 |---|---|
 | `telltracker/__init__.py` | Marks `telltracker` as a Python package |
 | `telltracker/sources.py` | The three sources: how to fetch each one, and how to convert what it returned into item rows |
-| `telltracker/rawio.py` | Writes and reads the compressed raw files |
+| `telltracker/rawio.py` | Writes, reads and removes the compressed raw files |
 | `telltracker/history.py` | Builds `data/history.csv` from the raw files (`python -m telltracker.history`) |
 | `telltracker/moves.py` | The move rule |
 | `telltracker/status.py` | Builds `data/status.json` |

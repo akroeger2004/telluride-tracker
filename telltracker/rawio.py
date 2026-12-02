@@ -28,6 +28,19 @@ def write_raw(raw_dir, day, source, fmt, content):
     return path
 
 
+def remove_raw(raw_dir, day, source):
+    """Delete a source's file for a day, whatever its format. A re-run in which the source
+    fails must not leave the earlier run's file behind: the day's raw files are the latest
+    run's, and a source that fails has no raw file that day."""
+    day_dir = Path(raw_dir) / day
+    removed = False
+    for p in day_dir.glob(f"{source}.*.gz") if day_dir.is_dir() else []:
+        if len(p.name.split(".")) == 3:
+            p.unlink()
+            removed = True
+    return removed
+
+
 def read_raw(path):
     with gzip.open(path, "rb") as fh:
         return fh.read()
