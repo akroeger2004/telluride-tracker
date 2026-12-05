@@ -1,8 +1,8 @@
 {
-  "run_time": "2026-12-05T02:35:16Z",
+  "run_time": "2026-12-05T21:58:13Z",
   "first_run_date": "2026-11-13",
   "days_with_success": 23,
-  "items": 189,
+  "items": 180,
   "new_today": 0,
   "gone_today": 0,
   "sources": [
@@ -13,8 +13,8 @@
     },
     {
       "name": "snotel",
-      "ok": true,
-      "count": 9
+      "ok": false,
+      "count": 0
     },
     {
       "name": "telluride",
