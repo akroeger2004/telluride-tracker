@@ -4913,7 +4913,7 @@ date,item_id,item,source,category,area,level,status,obs_date,is_open,on_hold,is_
 2026-12-09,lift:sunshine-express,Sunshine Express,telluride,lift,Sunshine,,closed,,0,0,,7,,,,,,,,,,,,,,,,,,,
 2026-12-09,lift:ute-park,UTE Park,telluride,lift,Sunshine,,closed,,0,0,,6,,,,,,,,,,,,,,,,,,,
 2026-12-09,lift:village-express,Village Express,telluride,lift,Village,,closed,,0,0,,7,,,,,,,,,,,,,,,,,,,
-2026-12-09,mountain:telluride,Telluride Ski Resort,telluride,mountain,Telluride,,variable,2026-12-09,,,,,20,3,0,0,0,24,2,17,0,157,,,,16,27,7,,,
+2026-12-09,mountain:telluride,Telluride Ski Resort,telluride,mountain,Telluride,,variable,2026-12-09,,,,,20,3,0,0,0,24,2,17,0,157,,,,7,27,7,,,
 2026-12-09,station:1344,Alta Lakes (SNOTEL),snotel,station,San Juan Mountains,,,2026-12-07,,,,,31,,,,,,,,,,7.3,13.1,11290,7.5,18,2.3,,,
 2026-12-09,station:387,Cascade #2 (SNOTEL),snotel,station,San Juan Mountains,,,2026-12-07,,,,,8,,,,,,,,,,1.9,16.2,8990,16.7,35.4,7.2,,,
 2026-12-09,station:465,El Diente Peak (SNOTEL),snotel,station,San Juan Mountains,,,2026-12-07,,,,,15,,,,,,,,,,2.9,13.6,10210,10.2,26.2,-0.4,,,
