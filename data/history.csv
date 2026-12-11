@@ -5291,7 +5291,7 @@ date,item_id,item,source,category,area,level,status,obs_date,is_open,on_hold,is_
 2026-12-11,lift:sunshine-express,Sunshine Express,telluride,lift,Sunshine,,closed,,0,0,,7,,,,,,,,,,,,,,,,,,,
 2026-12-11,lift:ute-park,UTE Park,telluride,lift,Sunshine,,closed,,0,0,,6,,,,,,,,,,,,,,,,,,,
 2026-12-11,lift:village-express,Village Express,telluride,lift,Village,,closed,,0,0,,7,,,,,,,,,,,,,,,,,,,
-2026-12-11,mountain:telluride,Telluride Ski Resort,telluride,mountain,Telluride,,variable,2026-12-11,,,,,20,3,0,0,0,76,0,17,5,157,,,,19,37,16,,,
+2026-12-11,mountain:telluride,Telluride Ski Resort,telluride,mountain,Telluride,,variable,2026-12-11,,,,,20,3,0,0,0,76,0,17,5,157,,,,18,37,16,,,
 2026-12-11,terrain:bald-mountain,Bald Mountain,telluride,terrain,Hike-to terrain,,closed,,0,0,,,,,,,,,,,,,,,,,,,,,
 2026-12-11,terrain:black-iron-bowl,Black Iron Bowl,telluride,terrain,Hike-to terrain,,closed,,0,0,,,,,,,,,,,,,,,,,,,,,
 2026-12-11,terrain:gold-hill-ridge,Gold Hill Ridge,telluride,terrain,Hike-to terrain,,closed,,0,0,,,,,,,,,,,,,,,,,,,,,
